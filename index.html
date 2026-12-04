@@ -138,9 +138,9 @@ const color=smooth(.40,.98,clarity), grey=255-225*ink;
 for(let k=0;k<3;k++)buf[j+k]=Math.round(grey*(1-color)+rgb[k]*color);
 buf[j+3]=255;}
 wc.putImageData(output,0,0);ctx.save();ctx.globalAlpha=.15+.85*clarity;ctx.filter=`blur(${(1-clarity)*3.0*canvas.width/900}px)`;ctx.drawImage(warped,dx-PAD*dw/sw,dy-PAD*dh/sh,W*dw/sw,H*dh/sh);ctx.restore();}
-function draw(t){lastT=t;const w=canvas.width,h=canvas.height,fade=1-smooth(.3,16.2,t),clarity=smooth(.15,15.8,t);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
+function draw(t){lastT=t;const w=canvas.width,h=canvas.height,fade=1-smooth(.3,16.2,t),disturbance=1-smooth(.3,5.5,t),clarity=smooth(.15,5,t);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
 // The reflection is drawn first. The three original ripple centres and crests are drawn over it.
-if(ready)renderReflection(t,fade,clarity);
+if(ready)renderReflection(t,disturbance,clarity);
 for(const [cx,cy] of origins){for(let r=(t*SPEED)%PITCH;r<500;r+=PITCH){if(r<.01)continue;const alpha=fade*.31*(1-r/510)*smooth(0,25,r);ctx.beginPath();ctx.ellipse(w*cx,h*cy,r*w/900,r*h/1700,0,0,Math.PI*2);ctx.strokeStyle=`rgba(52,57,54,${alpha})`;ctx.lineWidth=Math.max(.65,1.1*w/1000);ctx.stroke();}}
 }
 artwork.addEventListener('load',prepare);if(artwork.complete)prepare();addEventListener('resize',resize);resize();function show(i){}function labels(){sound.setAttribute('aria-pressed',String(soundOn));document.querySelector('#sound-label').textContent=audioBlocked&&soundOn?'Enable sound':soundOn?'Sound on':'Sound off';sound.setAttribute('aria-label',audioBlocked&&soundOn?'Enable sound. Browser requires a click.':soundOn?'Sound on. Mute sound.':'Sound off. Enable sound.');sound.title=sound.getAttribute('aria-label');motion.setAttribute('aria-pressed',String(motionOff));document.querySelector('#motion-icon').textContent=motionOff?'▶':'Ⅱ';document.querySelector('#motion-label').textContent=motionOff?'Enable animations':'Pause animations';motion.setAttribute('aria-label',document.querySelector('#motion-label').textContent);motion.title=motion.getAttribute('aria-label');}
