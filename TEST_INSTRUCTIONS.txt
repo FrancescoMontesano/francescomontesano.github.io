@@ -1,0 +1,9 @@
+Montesano coloured ripple introduction — local validation before GitHub upload.
+1. Extract ALL files into one folder.
+2. Open index.html in Chrome.
+3. Verify commercial messages change every four seconds over the animation.
+4. Use Pause to freeze ripples and message sequence; Play to resume; Replay to restart.
+5. Sound on is a separate optional control for the original melody.
+6. Check homepage SAS right-click and Portal SAS right-click, login and navigation.
+7. If all pass, back up GitHub repository and upload all website files except instructions.
+Note: This is a local test, not a completed browser verification.
