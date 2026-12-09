@@ -1,0 +1,8 @@
+Montesano combined homepage + EIS K9.7 Portal upload
+
+BACK UP: GitHub repository > Code > Download ZIP before upload.
+EXTRACT this ZIP, do not upload the ZIP itself.
+UPLOAD: In repository root, Add file > Upload files, select all files EXCEPT this instructions TXT.
+COMMIT: 'Montesano coloured ripples and EIS K9.7 SAS integration'.
+CHECK: homepage logo/ripples/melody/SAS; portal right-click SAS and member login.
+Public GitHub Pages hosts public files; Supabase must enforce all private data access.
