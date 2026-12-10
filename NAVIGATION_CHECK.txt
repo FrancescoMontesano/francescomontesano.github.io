@@ -1,0 +1,4 @@
+Research & Insights page restored from user-provided insights.html.
+Still missing from this package: articles/article-001.html, articles/article-002.html, card.html, montesano.vcf.
+Do not publish until those are supplied or links are intentionally revised.
+Local test: extract ZIP; open index.html; click Research & Insights.

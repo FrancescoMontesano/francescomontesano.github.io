@@ -1,0 +1,1 @@
+Restored card.html and montesano.vcf. Card anchors #install-card, #wallet-qr, #device work. Google Wallet pass not implemented. Research article links articles/article-001.html and article-002.html remain missing and require original source files. Test locally before GitHub.
