@@ -1,0 +1,132 @@
+/* Requested overlap correction: caption, artwork and controls occupy separate grid rows. */
+.montesano-ripple-intro{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;isolation:auto;padding-bottom:1rem}
+.montesano-ripple-intro iframe{grid-row:1;width:100%;height:clamp(300px,54vw,650px);min-height:0}
+.montesano-commercial{grid-row:2;position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:70ch;margin:0 auto;padding:1rem 1.5rem;pointer-events:auto;background:transparent;border-radius:0;text-align:center;min-height:6.5rem;display:grid;place-items:center}
+.montesano-commercial p{font-size:clamp(18px,2.1vw,27px)!important;line-height:1.45!important;letter-spacing:normal;max-width:60ch;overflow-wrap:anywhere}
+.montesano-intro-controls{grid-row:3;position:static!important;inset:auto!important;transform:none!important;display:flex!important;justify-content:center;justify-self:center;flex-wrap:wrap;max-width:100%;margin:0 auto;box-shadow:none;background:transparent}
+/* v0.4.0 local patch: discreet playback controls, retained keyboard focus. */
+.montesano-intro-controls{gap:4px;padding:0 6px}
+.montesano-intro-controls button{min-height:34px;padding:4px 10px;border:1px solid #b9cdd0;border-radius:5px;background:transparent;color:#234c54;font:13px/1.2 Arial,sans-serif;box-shadow:none}
+.montesano-intro-controls button:hover{background:#e9f1f2;border-color:#8ba9ad}
+.montesano-intro-controls button:focus-visible{outline:2px solid #32787a;outline-offset:2px}
+.montesano-intro-controls span{font:11px/1.3 Arial,sans-serif;color:#50676b;margin-left:3px}
+@media(pointer:coarse){.montesano-intro-controls button{min-height:44px;min-width:44px}}
+header nav a[href="member.html"]{border:1px solid #326d70;border-radius:6px;padding:.6rem .8rem;font-weight:700}
+@media(max-width:720px){.montesano-ripple-intro iframe{height:calc(56vw + 72px);min-height:240px;max-height:480px}.montesano-commercial{padding:.8rem 1rem;min-height:8rem}.montesano-commercial p{font-size:clamp(18px,4.5vw,24px)!important}}
+@media print{.montesano-intro-controls{display:none!important}}
+
+/* Hidden introduction brand must not create an invisible keyboard stop. */
+.intro-brand-hidden .site-brand{visibility:hidden}
+
+
+/* Local website fit correction: wrap the navigation in the available frame. */
+header{height:auto;min-height:82px;max-width:100%;padding:14px clamp(12px,3vw,48px);gap:12px;flex-wrap:wrap}
+header .site-brand{min-width:0;max-width:100%}
+header.intro-brand-hidden .site-brand{display:none}
+header nav{display:flex;flex:1 1 36rem;min-width:0;max-width:100%;flex-wrap:wrap;gap:8px clamp(8px,1.5vw,22px);align-items:center;justify-content:flex-end}
+header nav a{flex:0 1 auto;min-width:0;max-width:100%;padding:8px 4px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;letter-spacing:.065em}
+.wrap,.section,.montesano-service-copy,.montesano-commercial{min-width:0;overflow-wrap:anywhere}
+.section-heading>*,.background>*,.services>*,.steps>*,.portfolio-grid>*,.questions>*{min-width:0}
+.line-link{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#sas-reader-menu{flex-wrap:wrap}
+/* Artwork is 1665 x 944; child max width 900px, with a separate sound control.
+   Give the child enough height for its natural image proportions and controls. */
+.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 72px);min-height:0;max-height:none;max-width:100%}
+@media(max-width:850px){
+ header nav{justify-content:flex-start}
+}
+@media(max-width:520px){
+ header{display:flex;min-height:0;padding:12px}
+ header nav{flex-basis:100%;gap:4px 8px}
+ header nav a{font-size:11px}
+ .montesano-commercial{min-height:0;padding:12px 16px}
+ .montesano-service-copy .line-link{margin-right:0}
+ .section-heading,.background,.questions,.portfolio-grid,.expanded-services,.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(pointer:coarse){header nav a{min-height:44px;display:flex;align-items:center}}
+
+/* OBS-008: reduce excess vertical space while keeping the complete animation,
+   sound toggle, rotating caption and playback controls in separate rows. */
+.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 56px)}
+.montesano-commercial{
+  font-size:clamp(18px,2.1vw,27px);
+  line-height:1.45;
+  min-height:0;
+  padding:3px 12px 6px;
+  align-items:start;
+}
+@media(max-width:720px){
+  .montesano-commercial{
+    font-size:clamp(18px,4.5vw,24px);
+    min-height:calc(2.9em + 9px);
+    padding:3px 12px 6px;
+  }
+}
+
+/* OBS-008: the sound control now occupies the artwork corner, not a row.
+   Natural artwork height is unchanged; keep 5.6px estimated frame clearance. */
+.montesano-ripple-intro iframe{height:min(56.7vw,510.3px)}
+/* OBS-011: the obsolete floating pause is not wired to the current ripple.
+   The functioning, labelled Pause/Replay controls remain beneath the caption. */
+.media-preferences{display:none!important}
+/* OBS-012: homepage accessibility launcher lives in the navigation flow.
+   Only the user-opened panel overlays content; the launcher never does. */
+header nav #eis-sas-host{
+  position:static;display:flex;align-items:center;flex:0 0 auto;
+  max-width:100%;margin:0;
+}
+header nav #eis-sas-host #eis-sas-toggle{font-size:12px;padding:6px 10px}
+header nav #eis-sas-host #eis-sas-panel{
+  position:fixed;left:max(8px,env(safe-area-inset-left));
+  bottom:max(8px,env(safe-area-inset-bottom));margin:0;
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  z-index:2147483000;
+}
+@media print{header nav #eis-sas-host{display:none!important}}
+
+/* r3: the child contains the artwork, changing caption and all three controls.
+   Match the natural stage plus compact bar; do not reserve separate parent rows. */
+.montesano-ripple-intro{padding-bottom:0}
+.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 50px)}
+@media(max-width:400px){.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 79px)}}
+@media(max-width:400px) and (pointer:coarse){.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 89px)}}
+
+/* Keep the frame fitted when the caption and controls stack at narrower widths. */
+@media(max-width:520px){.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 79px)}}
+@media(max-width:620px) and (pointer:coarse){.montesano-ripple-intro iframe{height:calc(min(56.7vw,510.3px) + 89px)}}
+
+/* Persistent public-homepage SAS rail. Its reserved 52px gutter keeps
+   the 44px button outside the content, including the footer. */
+body.eis-sas-side-rail{padding-inline-end:52px}
+body.eis-sas-side-rail > #eis-sas-host{
+ position:fixed;left:auto;right:4px;top:calc(50% - 22px);bottom:auto;
+ width:44px;max-width:44px;margin:0;display:block;
+}
+body.eis-sas-side-rail > #eis-sas-host #eis-sas-toggle{
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ border-radius:9px;box-shadow:0 2px 6px #0001;
+}
+body.eis-sas-side-rail > #eis-sas-host #eis-sas-panel{
+ position:fixed;left:auto;right:56px;top:50%;bottom:auto;transform:translateY(-50%);
+ width:min(340px,calc(100vw - 64px));max-width:calc(100vw - 64px);
+ max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);
+ margin:0;z-index:2147483000;
+}
+/* Size the intro to the content width, not the window including the rail. */
+body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(calc(56.7vw - 29.484px),510.3px) + 50px)}
+@media(max-width:572px){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(calc(56.7vw - 29.484px),510.3px) + 79px)}}
+@media(max-width:672px) and (pointer:coarse){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(calc(56.7vw - 29.484px),510.3px) + 89px)}}
+@media(max-width:392px){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(calc(56.7vw - 29.484px),510.3px) + 99px)}}
+@media(max-width:392px) and (pointer:coarse){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(calc(56.7vw - 29.484px),510.3px) + 109px)}}
+@supports (container-type:inline-size) and (width:1cqw){
+ body.eis-sas-side-rail .montesano-ripple-intro{container-type:inline-size;container-name:eis-intro}
+ body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(56.7cqw,510.3px) + 50px)}
+ @container eis-intro (max-width:520px){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(56.7cqw,510.3px) + 79px)}}
+ @media(pointer:coarse){@container eis-intro (max-width:620px){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(56.7cqw,510.3px) + 89px)}}}
+ @container eis-intro (max-width:340px){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(56.7cqw,510.3px) + 99px)}}
+ @media(pointer:coarse){@container eis-intro (max-width:340px){body.eis-sas-side-rail .montesano-ripple-intro iframe{height:calc(min(56.7cqw,510.3px) + 109px)}}}
+}
+@media print{
+ body.eis-sas-side-rail{padding-inline-end:0}
+ body.eis-sas-side-rail > #eis-sas-host{display:none!important}
+}
