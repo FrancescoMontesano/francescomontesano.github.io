@@ -96,27 +96,42 @@
   const stopButton=button('Stop',()=>stop());
   actions.append(readSelection,readPage);playback.append(pause,stopButton);
   panel.append(head,actions,playback,settings,status);host.append(toggle,panel);
+  // Keep the two right-side controls together even when the breadcrumb wraps.
+  const navActions=make('div','','eis-public-actions');
+  bar.append(navActions);
   // Help is a separate navigation option, never an accessibility-menu command.
   if(!/\/help\.html$/i.test(location.pathname)){
    const help=make('a','Help','eis-public-help-link');
    help.href=new URL(/\/articles\//i.test(location.pathname)?'../help.html':'help.html',location.href).href;
    help.setAttribute('aria-label','Help');
-   bar.append(help);
+   navActions.append(help);
   }
-  bar.append(host);
+  navActions.append(host);
   function position(){
    if(panel.hidden)return;
-   const r=toggle.getBoundingClientRect();
-   const horizontal=Math.max(8,window.innerWidth-r.right);
-   panel.style.setProperty('--sas-panel-right',horizontal+'px');
-   const below=Math.max(0,window.innerHeight-r.bottom-12),above=Math.max(0,r.top-12);
-   const preferred=Math.min(370,Math.round(window.innerHeight*.65));
+   const vv=window.visualViewport;
+   const layoutWidth=document.documentElement.clientWidth||window.innerWidth;
+   const viewLeft=vv?.offsetLeft||0,viewTop=vv?.offsetTop||0;
+   const viewWidth=vv?.width||layoutWidth,viewHeight=vv?.height||window.innerHeight;
+   const viewRight=viewLeft+viewWidth,viewBottom=viewTop+viewHeight;
+   const gap=8, width=Math.min(272,Math.max(0,viewWidth-gap*2));
+   const r=toggle.getBoundingClientRect(), b=bar.getBoundingClientRect();
+   // Clamp the complete panel to the visible viewport, even if a control wraps.
+   const rightEdge=Math.min(viewRight-gap,Math.max(viewLeft+gap+width,r.right));
+   panel.style.width=width+'px';
+   panel.style.maxWidth=width+'px';
+   panel.style.setProperty('--sas-panel-right',Math.max(0,layoutWidth-rightEdge)+'px');
+   const belowStart=Math.max(viewTop+gap,b.bottom+4);
+   const below=Math.max(0,viewBottom-gap-belowStart);
+   const above=Math.max(0,b.top-4-viewTop-gap);
+   const preferred=Math.min(370,Math.round(viewHeight*.65));
    const useBelow=below>=Math.min(180,preferred)||below>=above;
-   const available=Math.max(0,useBelow?below:above);
-   panel.style.maxHeight=Math.min(preferred,available)+'px';
+   const available=useBelow?below:above;
+   const maxHeight=Math.min(preferred,available);
+   panel.style.maxHeight=maxHeight+'px';
    const h=panel.getBoundingClientRect().height;
-   const y=useBelow?r.bottom+4:r.top-h-4;
-   panel.style.setProperty('--sas-panel-top',Math.max(8,y)+'px');
+   const y=useBelow?belowStart:b.top-h-4;
+   panel.style.setProperty('--sas-panel-top',Math.max(viewTop+gap,Math.min(y,viewBottom-gap-h))+'px');
   }
   function applyTextSize(){
    // Compute unmodified sizes first, then scale text rather than artwork or layout.
@@ -163,7 +178,9 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();close();}});
   // Native browser context menus remain untouched.
   window.addEventListener('scroll',position,{passive:true});window.addEventListener('resize',position);
-  if('ResizeObserver'in window)new ResizeObserver(position).observe(panel);
+  if('ResizeObserver'in window){const observer=new ResizeObserver(position);observer.observe(panel);observer.observe(bar);}
+  window.visualViewport?.addEventListener('resize',position);
+  window.visualViewport?.addEventListener('scroll',position);
   settings.addEventListener('toggle',position);
   if(supported){loadVoices();synth.addEventListener?.('voiceschanged',loadVoices);}
   else {readSelection.disabled=readPage.disabled=voice.disabled=rate.disabled=true;}
