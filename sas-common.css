@@ -1,0 +1,56 @@
+/* EIS SAS local shared tools. Does not change page-wide styles. */
+#eis-sas-host {position:fixed;z-index:2147483000;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));max-width:calc(100% - 16px);font:14px/1.45 system-ui,Arial,sans-serif;color:#14343a;text-align:left;letter-spacing:normal;text-transform:none}
+#eis-sas-host *,#eis-sas-host *::before,#eis-sas-host *::after{box-sizing:border-box}
+#eis-sas-host [hidden]{display:none!important}
+#eis-sas-host button,#eis-sas-host select{font:inherit;letter-spacing:normal;text-transform:none;min-height:44px;min-width:44px;max-width:100%;border:1px solid #a7c4c2;border-radius:6px;background:#fff;color:#14343a;padding:8px 10px;cursor:pointer;white-space:normal;text-align:left;line-height:1.3;box-shadow:none;position:static}
+#eis-sas-host button:disabled,#eis-sas-host select:disabled{opacity:.55;cursor:default}
+#eis-sas-host button:focus-visible,#eis-sas-host select:focus-visible{outline:3px solid #c77810;outline-offset:2px}
+#eis-sas-host #eis-sas-toggle{background:#f5fbfa;color:#174c47;box-shadow:0 2px 8px #0002;border-color:#94b6b1;font-weight:600}
+#eis-sas-panel{width:min(340px,calc(100vw - 16px));max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow:auto;background:#fafdfe;color:#14343a;border:1px solid #91b0b0;border-radius:10px;padding:12px;margin-bottom:6px;box-shadow:0 6px 20px #0003;overscroll-behavior:contain}
+#eis-sas-panel .sas-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#eis-sas-panel .sas-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+#eis-sas-panel label{display:block;margin:8px 0 4px;font:inherit;color:inherit}
+#eis-sas-panel select{width:100%}
+#eis-sas-panel p{margin:8px 0 0;font:inherit;color:inherit;overflow-wrap:anywhere}
+#eis-sas-panel .sas-note{font-size:12px;color:#48636b}
+@media(forced-colors:active){#eis-sas-host button,#eis-sas-host select,#eis-sas-panel{background:Canvas;color:CanvasText;border-color:ButtonText}}
+@media print {#eis-sas-host{display:none!important}}
+
+/* Native modal role gates: use the existing icon in the action row, not behind
+   the dialog backdrop. The on-demand panel opens inside the active dialog. */
+dialog #eis-sas-host.eis-sas-modal-host{
+ position:static;inset:auto;display:flex;align-items:center;flex:0 0 auto;
+ max-width:100%;margin-inline-start:auto;z-index:auto;
+}
+dialog #eis-sas-host.eis-sas-modal-host #eis-sas-toggle{width:44px;height:44px;padding:0}
+dialog #eis-sas-host.eis-sas-modal-host #eis-sas-panel{
+ position:static;inset:auto;transform:none;width:min(340px,100%);max-width:100%;
+ max-height:min(45vh,340px);margin:0;overflow:auto;
+}
+dialog #eis-sas-host.eis-sas-modal-host:has(#eis-sas-panel:not([hidden])){
+ flex-basis:100%;flex-direction:column;align-items:flex-end;gap:6px;
+}
+
+/* Public navigation: stable scroll-following orientation, and one right-side SAS launcher. */
+body.eis-public-navigation{box-sizing:border-box;padding-inline-end:52px}
+body.eis-public-navigation > #eis-sas-host{position:fixed;left:auto;right:4px;top:calc(50% - 22px);bottom:auto;width:44px;max-width:44px;margin:0;display:block}
+body.eis-public-navigation > #eis-sas-host #eis-sas-toggle{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:9px}
+body.eis-public-navigation > #eis-sas-host #eis-sas-panel{position:fixed;left:auto;right:56px;top:50%;bottom:auto;transform:translateY(-50%);width:min(340px,calc(100vw - 64px));max-width:calc(100vw - 64px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);margin:0}
+body.eis-public-navigation > .eis-public-crumb{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;box-sizing:border-box;padding:8px clamp(12px,4vw,40px);background:#f5faf8;color:#315b55;border-bottom:1px solid #d0e0dd;font:13px/1.4 system-ui,Arial,sans-serif;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere}
+body.eis-public-navigation > .eis-public-crumb a{color:#1c6761;text-decoration:underline;font:inherit;letter-spacing:normal;text-transform:none}
+body.eis-public-navigation > .eis-public-crumb [aria-current]{font-weight:600}
+body.eis-public-navigation .card-actions button{font:600 13px/1.4 Arial,sans-serif;border:1px solid var(--ink,#17373b);padding:12px 16px;border-radius:3px;background:transparent;color:inherit;cursor:pointer}
+body.eis-public-navigation .card-actions button[hidden],body.eis-public-navigation .eis-card-copy-fallback[hidden]{display:none!important}
+body.eis-public-navigation .eis-card-copy-fallback{margin-top:12px;max-width:100%}
+body.eis-public-navigation .eis-card-copy-fallback label{display:block;font-size:13px}
+body.eis-public-navigation .eis-card-copy-fallback input{box-sizing:border-box;width:100%;max-width:100%;font:13px/1.4 Arial,sans-serif;border:1px solid #a7c4c2;background:white;padding:8px}
+body.eis-public-navigation #eis-card-status:empty{display:none}
+body.eis-public-navigation section[id],body.eis-public-navigation [id^="case-"],body.eis-public-navigation #device{scroll-margin-top:60px}
+@media print{body.eis-public-navigation{padding-inline-end:0}.eis-public-crumb{display:none!important}}
+
+/* B04: one contextual return action; keep the location indicator and SAS. */
+.eis-public-crumb .eis-return{font:inherit;font-weight:600;color:#1c6761;background:#fff;border:1px solid #aac9c2;border-radius:4px;padding:4px 9px;cursor:pointer;min-height:32px}
+.eis-public-crumb .eis-return[hidden]{display:none!important}
+.eis-public-crumb .eis-return:focus-visible,#eis-sas-panel summary:focus-visible{outline:2px solid #1c6761;outline-offset:3px}
+#eis-sas-panel .sas-assist{border-top:1px solid #c9dcda;padding-top:9px;margin-top:5px}
+#eis-sas-panel .sas-assist summary{cursor:pointer;font-weight:600}
