@@ -39,7 +39,7 @@
   doc.addEventListener('selectionchange',()=>{if(!panel.hidden){const s=capture();if(s){selected=s;refresh()}else if(!host.contains(doc.activeElement)){selected=null;refresh()}}});
   doc.addEventListener('pointerdown',e=>{if(!host.contains(e.target)&&!panel.hidden){selected=capture();previousFocus=doc.activeElement;}});
   // Read current visible content only; not form values, credentials, hidden panes or nested documents.
-  function pageText(){const main=doc.querySelector('main')||doc.querySelector('[role=main]')||doc.body;const walker=doc.createTreeWalker(main,NodeFilter.SHOW_TEXT);const parts=[];let len=0,node;while((node=walker.nextNode())&&len<20000){const e=elem(node);if(!e||blocked(e)||e.closest('button,iframe,[hidden],[aria-hidden=true],dialog:not([open])'))continue;if(!e.getClientRects().length||getComputedStyle(e).visibility!=='visible')continue;const t=node.textContent.replace(/\s+/g,' ').trim();if(t){parts.push(t);len+=t.length+1}}return parts.join(' ').slice(0,20000)}
+  function pageText(){const gate=doc.querySelector('dialog#local-member-entry[open],dialog#eis-local-entry[open]');const main=gate||doc.querySelector('main')||doc.querySelector('[role=main]')||doc.body;const walker=doc.createTreeWalker(main,NodeFilter.SHOW_TEXT);const parts=[];let len=0,node;while((node=walker.nextNode())&&len<20000){const e=elem(node);if(!e||blocked(e)||e.closest('button,iframe,[hidden],[aria-hidden=true],dialog:not([open])'))continue;if(!e.getClientRects().length||getComputedStyle(e).visibility!=='visible')continue;const t=node.textContent.replace(/\s+/g,' ').trim();if(t){parts.push(t);len+=t.length+1}}return parts.join(' ').slice(0,20000)}
   const voice=doc.createElement('select');voice.id='eis-sas-voice';
   const rate=doc.createElement('select');rate.id='eis-sas-rate';
   for(const speed of [.75,1,1.25,1.5,1.75])rate.append(new Option(speed+'×',String(speed),false,speed===1));
@@ -80,9 +80,31 @@
   }
   actions.append(readSel,readPage,pause,resume,stop,btn('Copy',copy),btn('Paste',paste),btn('Print',()=>{say('Opening print dialog for this page.');window.print()}),btn('Native browser menu',()=>{const s=selected;closePanel(false);restore(s);/* Shift + right-click invokes the actual browser menu. */}));
 
+  // One assistance menu. Offline recovery is deliberately available before role
+  // entry and opens independently, preserving the current page/dialog position.
+  // Never advertise a private local file path on a hosted website.
+  const helpURL=(()=>{
+   if(location.protocol!=='file:')return null;
+   const u=new URL(location.href),p=u.pathname.toLowerCase();
+   const priv='/private-member-site/dist/',pub='/public-upload/';
+   let at=p.lastIndexOf(priv);
+   if(at>=0){if(p.slice(at+priv.length)==='help.html')return null;u.pathname=u.pathname.slice(0,at+priv.length)+'help.html';}
+   else{at=p.lastIndexOf(pub);if(at<0)return null;u.pathname=u.pathname.slice(0,at)+'/private-member-site/dist/help.html';}
+   u.search='?preview=1';u.hash='';
+   return u;
+  })();
+  if(helpURL){
+   const helpButton=btn('Offline Help Centre ↗',()=>{window.open(helpURL.href,'_blank','noopener,noreferrer');});
+   helpButton.title='Open local Help Centre in a separate tab; keep this page open';
+   actions.append(helpButton);
+  }
   panel.append(actions);
   if(!isPortal){const vl=make('label','Device voice');vl.htmlFor=voice.id;const rl=make('label','Reading speed');rl.htmlFor=rate.id;panel.append(vl,voice,rl,rate);loadVoices();if(supported)synth.addEventListener('voiceschanged',loadVoices);else{voice.disabled=true;rate.disabled=true;}}
   else{const link=btn('Open screen audio settings',()=>{const a=doc.getElementById('audio-toolbar');if(a&&a.getClientRects().length){closePanel(false);a.scrollIntoView({block:'center'});portalRead()?.focus()}else say('Screen audio settings are available inside the approved member workspace.')});panel.append(link)}
+  // AURA is not yet connected. Provide local guidance without sending any data.
+  const assist=make('details','','sas-assist');
+  assist.append(make('summary','AI Assist'),make('p','AURA is not connected in this local build. No information is sent to an AI service.','sas-note'),make('p','Use Read page or Read selection for help with text. Use the page’s Return to previous location control when available, or the browser Back button.','sas-note'));
+  panel.append(assist);
   panel.append(status,make('p','Shift + right-click opens the native browser menu. Standard keyboard copy, paste and print remain available.','sas-note'));
   host.append(panel,toggle);doc.body.append(host);
   function refresh(){if(!readSel)return;readSel.disabled=!supported;readPage.disabled=!supported;const active=isPortal?!!portalStop()&&!portalStop().disabled:speaking;const p=isPortal?portalPause()?.getAttribute('aria-label')==='Resume reading':paused;pause.disabled=!active||p;resume.disabled=!active||!p;stop.disabled=!active}
@@ -122,7 +144,21 @@
     requestAnimationFrame(()=>{queued=false;sync()});
    }
    function query(frame){post(frame.contentWindow,'query')}
+   function syncGate(){
+    const gate=doc.querySelector('dialog#local-member-entry[open],dialog#eis-local-entry[open]');
+    if(gate){
+     const target=gate.querySelector('.eis-actions,.actions')||gate;
+     if(host.parentElement!==target)target.appendChild(host);
+     host.classList.add('eis-sas-modal-host');
+    }else if(host.classList.contains('eis-sas-modal-host')){
+     if(!panel.hidden)closePanel(false);
+     doc.body.appendChild(host);
+     host.classList.remove('eis-sas-modal-host');
+    }
+    return gate;
+   }
    function sync(){
+    const gate=syncGate();
     const current=frames();
     for(const frame of current){
      if(!watchedFrames.has(frame)){
@@ -131,7 +167,7 @@
       query(frame);
      }
     }
-    availableChild=current.some(frame=>readyFrames.get(frame)===true&&isVisible(frame));
+    availableChild=!gate&&current.some(frame=>readyFrames.get(frame)===true&&isVisible(frame));
     // Keep the outer context menu and its panel intact; remove only the spare
     // persistent launch button while a visible child owns the launcher.
     toggle.hidden=availableChild;

@@ -1,0 +1,98 @@
+/* B09.2 - Professional visual refinement */
+
+body.eis-public-navigation #work,
+body.eis-public-navigation #portfolio,
+body.eis-public-navigation #approach,
+body.eis-public-navigation #background {
+    --mute: #505e63;
+    --blue: #285e79;
+    --line: #c8d2d1;
+}
+
+body.eis-public-navigation .section-heading h2 {
+    letter-spacing: -.035em;
+    line-height: 1.15;
+}
+
+body.eis-public-navigation .section-heading p {
+    line-height: 1.8;
+}
+
+body.eis-public-navigation .service p,
+body.eis-public-navigation .step p {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+body.eis-public-navigation .service h3,
+body.eis-public-navigation .portfolio-item h3 {
+    letter-spacing: -.025em;
+    line-height: 1.3;
+}
+
+
+/* B09.3 - Service alignment */
+
+body.eis-public-navigation #work .section-heading {
+    margin-bottom: 36px;
+}
+
+body.eis-public-navigation #work .service h3 {
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+@media (min-width: 701px) {
+    body.eis-public-navigation #work .service h3 {
+        min-height: 2.6em;
+    }
+}
+
+/* B09.3.1 - Centred headings */
+
+body.eis-public-navigation #work .service h3 {
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+}
+
+/* B09.3.2 - Applications alignment */
+
+body.eis-public-navigation #portfolio .portfolio-item h3 {
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+}
+
+body.eis-public-navigation #portfolio .portfolio-item .number {
+    display: block;
+    text-align: center;
+}
+
+@media (min-width: 701px) {
+    body.eis-public-navigation #portfolio .portfolio-item h3 {
+        min-height: 2.6em;
+    }
+}
+/* B09.5.7 - Professional background link */
+body.eis-public-navigation #background a[href="professional-background.html"] {
+    color: #285e79;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+body.eis-public-navigation #background a[href="professional-background.html"]:hover {
+    color: #192e38;
+}
+
+body.eis-public-navigation #background a[href="professional-background.html"]:focus-visible {
+    outline: 2px solid #285e79;
+    outline-offset: 4px;
+}
+/* B09.5.8 - Brand-aligned profile link */
+body.eis-public-navigation #background .background p a[href="professional-background.html"] {
+    color: #17645e !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+    font-weight: 500;
+}

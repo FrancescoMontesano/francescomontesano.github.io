@@ -21,7 +21,7 @@
   const rate=make('select');rate.id='eis-sas-rate';const rl=make('label','Reading speed');rl.htmlFor=rate.id;
   for(const n of [.75,1,1.25,1.5,1.75])rate.append(new Option(n+'×',String(n),false,n===1));
   const size=make('select');size.id='eis-text-size';const sl=make('label','Text size');sl.htmlFor=size.id;
-  const scales=[100,125,150,175,200];
+  const scales=[75,85,100,125,150,175,200];
   for(const n of scales)size.append(new Option(n===100?'100% — Default':n+'%',String(n),false,n===100));
   // Session-only local preference; no tracking or transmission.
   const sizeKey='montesano.public.text-size';

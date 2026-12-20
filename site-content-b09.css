@@ -1,0 +1,73 @@
+/* B09.6 - Shared public content-page design baseline */
+
+body.eis-public-navigation main.wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 40px clamp(24px, 6vw, 100px) 72px;
+}
+
+body.eis-public-navigation main.wrap .article-head {
+    max-width: 960px;
+}
+
+body.eis-public-navigation main.wrap h1 {
+    font-size: clamp(38px, 4.2vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    font-weight: 400;
+}
+
+body.eis-public-navigation main.wrap .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+body.eis-public-navigation main.wrap article {
+    max-width: 860px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #505e63;
+}
+
+body.eis-public-navigation main.wrap article h2 {
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #19252b;
+}
+
+body.eis-public-navigation main.wrap article a {
+    color: #17645e;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+    body.eis-public-navigation main.wrap {
+        padding: 24px clamp(20px, 6vw, 44px) 48px;
+    }
+}
+
+@media print {
+    body.eis-public-navigation main.wrap {
+        padding: 0;
+        max-width: none;
+    }
+}
+/* B09.6.8 */
+body.eis-public-navigation {
+    background-color: #fff;
+}
+
+@media screen {
+    body.eis-public-navigation main.wrap {
+        padding-inline: clamp(24px, 6vw, 100px);
+    }
+}
+/* B09.6.9 */
+body.eis-public-navigation main.wrap article a {
+    font-size: 15px;
+    font-weight: 500;
+}

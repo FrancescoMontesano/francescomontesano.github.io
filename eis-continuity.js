@@ -6,7 +6,7 @@
   const key = 'eisB04Return', pendingKey = 'eis.b04.pending.v1';
   const base = new URL('.', document.currentScript?.src || new URL(/\/articles\//i.test(location.pathname) ? '../' : './', location.href));
   const home = new URL('index.html', base);
-  const pages = new Set(['index.html','insights.html','card.html','help.html','privacy.html',
+  const pages = new Set(['index.html','insights.html','professional-background.html','card.html','help.html','privacy.html',
     'article-001.html','article-002.html','articles/article-001.html','articles/article-002.html'].map(p=>new URL(p,base).href));
   const page = value => { try {
     const u = new URL(value, location.href); u.hash=''; u.search='';

@@ -161,3 +161,10 @@ body.eis-public-navigation .eis-public-actions > .eis-public-help-link:hover{tex
 body.eis-public-navigation .eis-public-actions > .eis-public-help-link:focus-visible{outline:2px solid #1c6761;outline-offset:2px}
 body.eis-public-navigation #eis-sas-panel{box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
 @media(max-width:380px){body.eis-public-navigation .eis-public-actions{gap:0}}
+
+/* B08.9 - Compact public accessibility menu */
+body.eis-public-navigation #eis-sas-panel {
+    box-sizing: border-box;
+    width: min(240px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
+}
