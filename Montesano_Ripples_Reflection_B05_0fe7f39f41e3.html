@@ -119,16 +119,38 @@ for(const d of drops){const age=clock-d.born;for(let i=0;i<3;i++){const t=(age-i
 for(let k=0;k<2;k++){ctx.beginPath();const a0=k*Math.PI+.16+i*.2,a1=a0+Math.PI*.82;for(let j=0;j<=65;j++){const a=a0+(a1-a0)*j/65,wig=1+.008*Math.sin(a*7+i*2+d.col);const x=d.x+Math.cos(a)*r*wig,y=d.y+Math.sin(a)*ry*wig;if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
 }}ctx.restore();ctx.globalAlpha=1;
 }
-function ui(){const label=paused?'Resume animation':'Pause animation';pause.dataset.paused=String(paused);pause.setAttribute('aria-label',label);pause.title=label;state.textContent=paused?'Paused':'Playing';captionTick()}
+function ui(restart=false){const label=paused?'Resume introduction':'Pause introduction';pause.dataset.paused=String(paused);pause.setAttribute('aria-label',label);pause.title=label;state.textContent=paused?'Paused':'Playing';captionTick();document.dispatchEvent(new CustomEvent('montesano-playback-state',{detail:{paused,replay:!!restart}}))}
 function frame(t){if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;if(!paused)clock+=dt;captionTick();draw();requestAnimationFrame(frame)}
-pause.onclick=()=>{paused=!paused;ui()};replay.onclick=()=>{clock=0;next=0;drops=[];paused=false;ui()};
+pause.onclick=()=>{paused=!paused;ui()};replay.onclick=()=>{clock=0;next=0;drops=[];paused=false;ui(true)};
 new ResizeObserver(resize).observe(stage);resize();ui();next=0;requestAnimationFrame(frame);
 })();</script><script>(()=>{
 const button=document.getElementById('sound-toggle');
+const pauseButton=document.getElementById('pause');
 const music=new Audio('Montesano_Original_Intro_Melody.mp3');
 music.loop=true;music.volume=0;music.preload='auto';
-let distanceGain=1;
-function applyDistanceVolume(){music.volume=Math.max(0,Math.min(1,0.42*distanceGain));}
+let distanceGain=1,enabled=false,paused=pauseButton.dataset.paused==='true',pageActive=true,request=0;
+const label=button.querySelector('.sound-label');
+const shouldPlay=()=>enabled&&!paused&&pageActive&&!document.hidden;
+function applyDistanceVolume(){music.volume=shouldPlay()?Math.max(0,Math.min(1,0.42*distanceGain)):0;}
+function soundLabel(failure=false){
+ const text=failure?'Sound unavailable. Select to retry.':enabled?'Mute melody':'Enable melody';
+ label.textContent=text;button.title=text;
+ button.setAttribute('aria-label',failure?text:enabled?'Mute original introduction melody':'Enable original introduction melody');
+ button.setAttribute('aria-pressed',String(enabled));
+}
+function syncMusic(){
+ const id=++request;
+ applyDistanceVolume();
+ if(!shouldPlay()){music.pause();return;}
+ if(!music.paused)return;
+ try{
+  Promise.resolve(music.play()).then(()=>{
+   if(!shouldPlay()){music.pause();applyDistanceVolume();}
+  }).catch(()=>{
+   if(id===request&&shouldPlay()){enabled=false;music.pause();applyDistanceVolume();soundLabel(true);}
+  });
+ }catch(e){if(id===request&&shouldPlay()){enabled=false;music.pause();applyDistanceVolume();soundLabel(true);}}
+}
 window.addEventListener('message',event=>{
  if(event.source!==window.parent)return;
  if(location.protocol!=='file:' && event.origin!==location.origin)return;
@@ -138,23 +160,18 @@ window.addEventListener('message',event=>{
  distanceGain=Math.max(0,Math.min(1,gain));
  applyDistanceVolume();
 });
-let enabled=false,pending=false;
-const label=button.querySelector('.sound-label');
-function soundLabel(text){label.textContent=text;button.title=text;button.setAttribute('aria-label',text==='Mute melody'?'Mute original introduction melody':text==='Enable melody'?'Enable original introduction melody':text);button.setAttribute('aria-pressed',String(enabled));}
-soundLabel('Enable melody');
-button.addEventListener('click',async()=>{
- if(pending)return;
- if(enabled){music.pause();enabled=false;soundLabel('Enable melody');return;}
- pending=true;
- try{await music.play();enabled=true;soundLabel('Mute melody');}
- catch(e){enabled=false;soundLabel('Sound unavailable. Select to retry.');}
- finally{pending=false;}
+document.addEventListener('montesano-playback-state',event=>{
+ paused=!!event.detail.paused;
+ if(event.detail.replay){music.pause();try{music.currentTime=0;}catch(e){}}
+ syncMusic();
 });
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden)music.pause();
- else if(enabled)music.play().catch(()=>{});
+soundLabel();
+button.addEventListener('click',()=>{
+ enabled=!enabled;soundLabel();syncMusic();
 });
-window.addEventListener('pagehide',()=>music.pause());
+document.addEventListener('visibilitychange',syncMusic);
+window.addEventListener('pagehide',()=>{pageActive=false;syncMusic();});
+window.addEventListener('pageshow',()=>{pageActive=true;syncMusic();});
 })();</script>
 
 </body></html>
