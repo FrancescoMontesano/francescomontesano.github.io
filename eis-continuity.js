@@ -6,13 +6,13 @@
   const key = 'eisB04Return';
   const pendingKey = 'eis.b04.pending.v1';
   const base = new URL(/\/articles\/article-00[12]\.html$/i.test(location.pathname) ? '../' : './', location.href);
-  const allowed = new Set(['index.html','insights.html','card.html','articles/article-001.html','articles/article-002.html'].map(p => new URL(p,base).href));
+  const allowed = new Set(['index.html','insights.html','card.html','help.html','privacy.html','articles/article-001.html','articles/article-002.html'].map(p => new URL(p,base).href));
   allowed.add(base.href);
   const withoutHash = u => { const v = new URL(u); v.hash=''; return v.href; };
   const local = u => allowed.has(withoutHash(u));
   const button = document.createElement('button');
   button.type='button'; button.className='eis-return'; button.hidden=true;
-  button.textContent='← Return to previous location';
+  button.textContent='← Return'; button.setAttribute('aria-label','Return to previous location');
   bar.append(button);
   const state = () => history.state && typeof history.state==='object' ? history.state : {};
   const locationKey = () => location.href;
@@ -50,7 +50,7 @@
     if(!local(to.href)||to.href===locationKey())return;
     const from=snapshot(a);
     const same=withoutHash(to.href)===withoutHash(location.href);
-    if(same && !/^#case-[\w-]+$/.test(to.hash))return;
+    if(same && !/^#[\w-]+$/.test(to.hash))return;
     const prior=state()[key]||{};
     if(!write({...prior,at:from.url,restore:from}))return;
     if(same){
